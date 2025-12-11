@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+    <h1 style="text-align: center;">To-Do List</h1>
+
+      <div class="header-controls">
+        <button id="darkModeToggle" class="btn small">🌙</button>
+        <label class="small">
+          Sort by priority
+          <input type="checkbox" id="sortByPriority" checked>
+        </label>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="left-row">
+        <input id="searchInput" placeholder="Search tasks..." type="search" />
+        <select id="filterCategory">
+          <option value="All">All categories</option>
+          <option>General</option>
+          <option>Work</option>
+          <option>School</option>
+          <option>Personal</option>
+        </select>
+
+        <select id="filterPriority">
+          <option value="All">All priorities</option>
+          <option value="High">🔴 High</option>
+          <option value="Medium">🟡 Medium</option>
+          <option value="Low">🟢 Low</option>
+        </select>
+      </div>
+
+      <div class="right-row">
+        <div class="progress-wrap">
+          <div id="progressBar" class="progress-bar"><span id="progressFill"></span></div>
+          <small id="progressText">0 / 0</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="add-section">
+      <input id="taskInput" placeholder="New task..." />
+      <select id="categorySelect">
+        <option>General</option>
+        <option>Work</option>
+        <option>School</option>
+        <option>Personal</option>
+      </select>
+
+      <input id="deadlineInput" type="date" />
+
+      <select id="prioritySelect">
+        <option value="Low">🟢 Low</option>
+        <option value="Medium">🟡 Medium</option>
+        <option value="High">🔴 High</option>
+      </select>
+
+      <button id="addBtn" class="btn primary">Add</button>
+    </section>
+
+    <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+    <footer class="footer">
+      <small>Built with ❤ — Jeremiah Ng`ambi</small>
+    </footer>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Edit Task</h2>
+      <input id="editTaskText" />
+      <select id="editCategory">
+        <option>General</option>
+        <option>Work</option>
+        <option>School</option>
+        <option>Personal</option>
+      </select>
+      <input id="editDeadline" type="date" />
+      <select id="editPriority">
+        <option value="Low">🟢 Low</option>
+        <option value="Medium">🟡 Medium</option>
+        <option value="High">🔴 High</option>
+      </select>
+
+      <div class="modal-actions">
+        <button id="saveEdit" class="btn primary">Save</button>
+        <button id="cancelEdit" class="btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
